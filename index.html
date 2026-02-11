@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>OVS · Balanço 2026 · Brasão</title>
+    <style>
+        /* ===== RESET E FONTE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #7a4a1f; /* fundo mais escuro para destacar moldura */
+            font-family: 'Georgia', 'Times New Roman', Times, serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px 12px;
+            min-height: 100vh;
+        }
+
+        .main-container {
+            max-width: 600px;
+            width: 100%;
+            background-color: transparent;
+        }
+
+        /* ===== PAINEL DE EDIÇÃO ===== */
+        .edit-panel {
+            background-color: #fff9e6;
+            border: 2px solid #b8860b;
+            border-radius: 12px;
+            padding: 18px 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+        }
+
+        .edit-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #4b2e1d;
+            text-align: center;
+            margin-bottom: 15px;
+            border-bottom: 1px dashed #c49a6c;
+            padding-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .mes-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .linha-mes {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #fff6e5;
+            padding: 6px 12px;
+            border-radius: 30px;
+            border: 1px solid #deb887;
+        }
+
+        .label-mes {
+            font-weight: bold;
+            color: #3c2a1e;
+            font-size: 1.1rem;
+            width: 55px;
+        }
+
+        .campo-valor {
+            width: 150px;
+            padding: 10px 12px;
+            font-size: 1.1rem;
+            font-family: 'Courier New', monospace;
+            font-weight: 600;
+            text-align: right;
+            border: 1.5px solid #b87333;
+            border-radius: 40px;
+            background-color: white;
+            color: #2c1e0e;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .campo-valor:focus {
+            border-color: #8b4513;
+            box-shadow: 0 0 0 3px rgba(184, 115, 51, 0.3);
+            background-color: #fffcf0;
+        }
+
+        /* ===== CARD PREVIEW – IDÊNTICO AO ANEXO + BRASÃO ===== */
+        .preview-card {
+            background-color: #fef7e9;
+            background-image: 
+                linear-gradient(45deg, rgba(205, 170, 125, 0.1) 25%, transparent 25%),
+                linear-gradient(-45deg, rgba(205, 170, 125, 0.1) 25%, transparent 25%);
+            background-size: 30px 30px;
+            background-position: 0 0, 0 15px;
+            border: 12px double #7a3e1c;  /* moldura dupla solene */
+            border-radius: 2px;
+            padding: 28px 20px 25px;
+            position: relative;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.25);
+            margin-bottom: 20px;
+            color: #2c1e0e;
+        }
+
+        /* ARTE SACRA – CRISTOGRAMA E CRUZ (mantido) */
+        .preview-card::before {
+            content: "☧";
+            position: absolute;
+            top: -15px;
+            left: 20px;
+            font-size: 40px;
+            color: #a0522d;
+            opacity: 0.2;
+            font-family: serif;
+            transform: rotate(-10deg);
+        }
+
+        .preview-card::after {
+            content: "✝";
+            position: absolute;
+            bottom: -10px;
+            right: 25px;
+            font-size: 45px;
+            color: #8b4513;
+            opacity: 0.15;
+        }
+
+        /* ----- BRASÃO (IMAGEM VETORIAL) ----- */
+        .brasao-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 5px;
+            flex-wrap: wrap;
+        }
+
+        .brasao-container {
+            flex-shrink: 0;
+            width: 70px;
+            height: 70px;
+            background: #f0e5d2;
+            border-radius: 50%;
+            border: 3px solid #ba8b5a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 0 2px #ecd5b0;
+        }
+
+        .brasao-svg {
+            width: 58px;
+            height: 58px;
+            display: block;
+        }
+
+        .titulo-brasao {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .paroquia {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: #4b1e0b;
+            text-align: center;
+            line-height: 1.2;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .cidade {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #6b3c1b;
+            text-align: center;
+            font-style: italic;
+            margin-top: 2px;
+        }
+
+        /* demais textos */
+        .ovs-titulo {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #5a2e1a;
+            text-align: center;
+            border-top: 1px solid #daa520;
+            border-bottom: 1px solid #daa520;
+            padding: 8px 0;
+            margin: 15px 0 12px;
+            letter-spacing: 2px;
+        }
+
+        .objetivo {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #3e2b1b;
+            text-align: center;
+            margin-bottom: 12px;
+            background: #ecd5b0;
+            padding: 6px;
+            border-radius: 30px;
+        }
+
+        .agradecimento {
+            font-size: 0.98rem;
+            font-style: italic;
+            color: #4f2f15;
+            text-align: center;
+            margin-bottom: 25px;
+            padding: 0 5px;
+            line-height: 1.4;
+        }
+
+        .tabela-meses {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 20px;
+            border-top: 2px dashed #b68b5a;
+            padding-top: 15px;
+        }
+
+        .row-mes {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            font-size: 1.15rem;
+            padding: 2px 8px;
+            border-bottom: 0.5px dotted #c9ae7a;
+        }
+
+        .nome-mes {
+            font-weight: 700;
+            color: #381f0e;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .valor-mes {
+            font-family: 'Courier New', monospace;
+            font-weight: 700;
+            color: #1f3a2d;
+            background: #f4ebd0;
+            padding: 3px 12px;
+            border-radius: 20px;
+            font-size: 1.1rem;
+            border: 1px solid #b38b5b;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #e6d3b5;
+            padding: 12px 18px;
+            margin: 15px 0 18px;
+            border: 3px double #6b3f1d;
+            font-size: 1.25rem;
+            font-weight: 900;
+            color: #2c1e0e;
+            border-radius: 8px;
+        }
+
+        .total-label {
+            text-transform: uppercase;
+        }
+
+        .total-valor {
+            font-family: 'Courier New', monospace;
+            background: #1f2e1b;
+            color: #ffddaa;
+            padding: 6px 18px;
+            border-radius: 40px;
+            letter-spacing: 1.5px;
+            border: 1px solid #ba8b5a;
+        }
+
+        .assinatura {
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-align: right;
+            color: #3f2818;
+            margin-top: 10px;
+            padding-top: 15px;
+            border-top: 2px solid #c49a6c;
+            font-style: italic;
+        }
+
+        .botao-pdf {
+            background: #8b4513;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+            padding: 18px 20px;
+            border: none;
+            border-radius: 60px;
+            width: 100%;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            border-bottom: 6px solid #5a2e1a;
+            transition: 0.08s;
+            margin-top: 10px;
+            box-shadow: 0 5px 0 #4d2a15;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .botao-pdf:active {
+            border-bottom-width: 2px;
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #4d2a15;
+        }
+
+        /* impressão / PDF */
+        @media print {
+            body {
+                background-color: white;
+                padding: 0;
+            }
+            .edit-panel, .botao-pdf, .main-container > h2 {
+                display: none !important;
+            }
+            .preview-card {
+                border: 12px double #3b1e0e;
+                background: #fef7e9;
+                box-shadow: none;
+                margin: 0;
+                width: 100%;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .brasao-container {
+                background: #f0e5d2;
+                border: 3px solid #8b5a2b;
+            }
+            body, .main-container, .preview-card {
+                background-color: #fef7e9 !important;
+            }
+            @page {
+                margin: 0.5cm;
+                size: portrait;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .brasao-header {
+                flex-direction: column;
+                gap: 8px;
+            }
+            .brasao-container {
+                width: 65px;
+                height: 65px;
+            }
+            .paroquia {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <!-- PAINEL DE EDIÇÃO – MESES -->
+        <div class="edit-panel">
+            <div class="edit-title">✎  Atualizar arrecadação 2026</div>
+            <div class="mes-grid" id="formularioMeses"></div>
+            <p style="text-align: center; margin-top: 12px; color: #5a3a1e; font-size: 0.9rem;">
+                💾 Valores salvos automaticamente no seu celular
+            </p>
+        </div>
+
+        <!-- CARD PREVIEW – COM BRASÃO INSERIDO -->
+        <div class="preview-card" id="previewCard">
+            <!-- CABEÇALHO COM BRASÃO E NOME DA PARÓQUIA -->
+            <div class="brasao-header">
+                <div class="brasao-container">
+                    <!-- SVG DO BRASÃO (IMAGEM) – NOSSA SENHORA DO ROSÁRIO -->
+                    <svg class="brasao-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Escudo português (formato clássico) -->
+                        <path d="M20,20 L80,20 L90,40 L90,70 L50,90 L10,70 L10,40 Z" fill="#b8860b" stroke="#4b2e1b" stroke-width="3"/>
+                        <!-- Cruz da Ordem de Cristo -->
+                        <path d="M45,35 L55,35 L55,45 L65,45 L65,55 L55,55 L55,65 L45,65 L45,55 L35,55 L35,45 L45,45 Z" fill="white" stroke="#8b0000" stroke-width="2"/>
+                        <!-- Rosário (contas) -->
+                        <circle cx="30" cy="68" r="4" fill="#d4af37" stroke="#5a3e1b" stroke-width="1"/>
+                        <circle cx="40" cy="78" r="4" fill="#d4af37" stroke="#5a3e1b" stroke-width="1"/>
+                        <circle cx="60" cy="78" r="4" fill="#d4af37" stroke="#5a3e1b" stroke-width="1"/>
+                        <circle cx="70" cy="68" r="4" fill="#d4af37" stroke="#5a3e1b" stroke-width="1"/>
+                        <!-- Estrela de Nossa Senhora -->
+                        <polygon points="50,20 54,30 65,31 57,39 60,50 50,44 40,50 43,39 35,31 46,30" fill="#f4c542" stroke="#b37400" stroke-width="1"/>
+                    </svg>
+                </div>
+                <div class="titulo-brasao">
+                    <div class="paroquia">PARÓQUIA DE NOSSA SENHORA DO ROSÁRIO</div>
+                    <div class="cidade">CAMPINA GRANDE</div>
+                </div>
+            </div>
+
+            <div class="ovs-titulo">OVS · OBRA DAS VOCAÇÕES SACERDOTAIS</div>
+            <div class="objetivo">OBJETIVO: informar a arrecadação do ano de 2026.</div>
+            <div class="agradecimento">
+                Agradecemos a todos os contribuintes da OVS pela fidelidade e este trabalho missionário de formar nossos sacerdotes.
+            </div>
+
+            <!-- LISTA DOS MESES (PREVIEW) -->
+            <div class="tabela-meses" id="listaMesesPreview"></div>
+
+            <!-- TOTAL E ASSINATURA -->
+            <div class="total-row">
+                <span class="total-label">Total R$</span>
+                <span class="total-valor" id="totalPreview">0,00</span>
+            </div>
+            <div class="assinatura">
+                Gratidão a todos!<br>Pe. José Hermes
+            </div>
+        </div>
+
+        <!-- BOTÃO GERAR PDF -->
+        <button class="botao-pdf" id="gerarPDF">
+            🖨️  GERAR PDF
+        </button>
+
+        <!-- INSTRUÇÃO FINAL -->
+        <div style="max-width:600px; margin-top:16px; color: #f7e3c0; font-size:0.85rem; text-align:center;">
+            📿 Brasão ilustrativo de Nossa Senhora do Rosário. Para usar o brasão oficial, substitua o SVG dentro da <code>.brasao-container</code> pela sua imagem.
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            "use strict";
+
+            const meses = [
+                "Jan", "Fev", "Mar", "Abr", "Mai", "Jun",
+                "Jul.", "Ago.", "Set.", "Out.", "Nov.", "Dez."
+            ];
+
+            const STORAGE_KEY = "ovs_arrecadacao_2026_brasao";
+            const VALOR_INICIAL_JAN = 3860.00;
+
+            let dadosMeses = carregarDados();
+
+            function carregarDados() {
+                const salvos = localStorage.getItem(STORAGE_KEY);
+                if (salvos) {
+                    try {
+                        return JSON.parse(salvos);
+                    } catch (e) {
+                        return iniciarDadosPadrao();
+                    }
+                } else {
+                    return iniciarDadosPadrao();
+                }
+            }
+
+            function iniciarDadosPadrao() {
+                const padrao = {};
+                meses.forEach((_, idx) => {
+                    padrao[idx] = (idx === 0) ? VALOR_INICIAL_JAN : null;
+                });
+                return padrao;
+            }
+
+            function salvarDados() {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(dadosMeses));
+            }
+
+            // CONVERSÃO DE MOEDA PT-BR
+            function parseValorBr(valorStr) {
+                if (!valorStr || valorStr.trim() === "") return null;
+                let limpo = valorStr.replace(/[R$\s]/g, '');
+                if (limpo.includes(',') && limpo.includes('.')) {
+                    limpo = limpo.replace(/\./g, '').replace(',', '.');
+                } else if (limpo.includes(',')) {
+                    limpo = limpo.replace(',', '.');
+                } else if (limpo.includes('.') && !limpo.includes(',')) {
+                    if (limpo.split('.').length > 2) {
+                        limpo = limpo.replace(/\./g, '');
+                    } else {
+                        // pode ser decimal, mantém
+                    }
+                }
+                limpo = limpo.replace(',', '.');
+                const numero = parseFloat(limpo);
+                return isNaN(numero) ? null : numero;
+            }
+
+            function formatarValorBr(numero) {
+                if (numero === null || numero === undefined || isNaN(numero)) return "";
+                return numero.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            }
+
+            // ATUALIZA INTERFACE COMPLETA
+            function atualizarInterface() {
+                // Inputs
+                const containerInputs = document.getElementById("formularioMeses");
+                containerInputs.innerHTML = "";
+                meses.forEach((mes, index) => {
+                    const div = document.createElement("div");
+                    div.className = "linha-mes";
+                    div.innerHTML = `
+                        <span class="label-mes">${mes}</span>
+                        <input type="text" class="campo-valor" id="input_${index}" 
+                               value="${dadosMeses[index] !== null ? formatarValorBr(dadosMeses[index]) : ''}" 
+                               inputmode="decimal" placeholder="0,00" autocomplete="off">
+                    `;
+                    containerInputs.appendChild(div);
+                });
+
+                // Preview dos meses
+                const previewContainer = document.getElementById("listaMesesPreview");
+                previewContainer.innerHTML = "";
+                meses.forEach((mes, index) => {
+                    const row = document.createElement("div");
+                    row.className = "row-mes";
+                    row.innerHTML = `
+                        <span class="nome-mes">${mes}</span>
+                        <span class="valor-mes">${dadosMeses[index] !== null ? formatarValorBr(dadosMeses[index]) : ''}</span>
+                    `;
+                    previewContainer.appendChild(row);
+                });
+
+                // Total
+                let total = 0;
+                meses.forEach((_, idx) => {
+                    if (dadosMeses[idx] !== null && !isNaN(dadosMeses[idx])) {
+                        total += dadosMeses[idx];
+                    }
+                });
+                document.getElementById("totalPreview").innerText = formatarValorBr(total);
+
+                salvarDados();
+            }
+
+            // Eventos dos inputs
+            function anexarEventos() {
+                meses.forEach((_, index) => {
+                    const input = document.getElementById(`input_${index}`);
+                    if (!input) return;
+
+                    input.addEventListener("input", function(e) {
+                        const numero = parseValorBr(e.target.value);
+                        dadosMeses[index] = numero;
+                        // atualiza preview desse mês
+                        const previewSpans = document.querySelectorAll("#listaMesesPreview .row-mes");
+                        if (previewSpans[index]) {
+                            const spanValor = previewSpans[index].querySelector(".valor-mes");
+                            spanValor.innerText = numero !== null ? formatarValorBr(numero) : "";
+                        }
+                        // recalcula total
+                        let soma = 0;
+                        meses.forEach((_, i) => {
+                            if (dadosMeses[i] !== null) soma += dadosMeses[i];
+                        });
+                        document.getElementById("totalPreview").innerText = formatarValorBr(soma);
+                        salvarDados();
+                    });
+
+                    input.addEventListener("blur", function(e) {
+                        const valorAtual = dadosMeses[index];
+                        if (valorAtual !== null && !isNaN(valorAtual)) {
+                            e.target.value = formatarValorBr(valorAtual);
+                        } else {
+                            e.target.value = "";
+                            dadosMeses[index] = null;
+                        }
+                        // Reforça consistência
+                        atualizarInterface();
+                    });
+                });
+            }
+
+            // Inicialização
+            function init() {
+                if (dadosMeses[0] === undefined || dadosMeses[0] === null) {
+                    dadosMeses[0] = VALOR_INICIAL_JAN;
+                }
+                atualizarInterface();
+                anexarEventos();
+            }
+
+            init();
+
+            // PDF via impressão
+            document.getElementById("gerarPDF").addEventListener("click", function() {
+                window.print();
+            });
+
+        })();
+    </script>
+</body>
+</html>
